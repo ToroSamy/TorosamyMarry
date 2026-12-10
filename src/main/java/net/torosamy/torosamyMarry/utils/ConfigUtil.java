@@ -1,6 +1,5 @@
 package net.torosamy.torosamyMarry.utils;
 
-import net.torosamy.torosamyCore.TorosamyCore;
 import net.torosamy.torosamyCore.config.Config;
 import net.torosamy.torosamyCore.config.ConfigFile;
 import net.torosamy.torosamyMarry.TorosamyMarry;

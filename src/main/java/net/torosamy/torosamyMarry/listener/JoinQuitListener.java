@@ -31,15 +31,15 @@ public class JoinQuitListener implements Listener {
         if (partner == null || !partner.isOnline()) {
             long logoutTime = marry.isMan(player.getName()) ? marry.getWomanLogoutTime() : marry.getManLogoutTime();
             
-            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.partnerOfflineMessage.replaceAll("%time%", MessageUtil.formatTimestamp(logoutTime))));
+            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.partnerOfflineMessage.replaceAll("%time%", MessageUtil.formatTimestamp(logoutTime))));
             return;
         }
         
-        player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.partnerOnlineMessage));
-        partner.sendTitle(
-                MessageUtil.format(ConfigUtil.langConfig.partnerOnlineBigTitle),
-                MessageUtil.format(ConfigUtil.langConfig.partnerOnlineSmallTitle)
-        );
+        player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.partnerOnlineMessage));
+        partner.showTitle(MessageUtil.title(
+                MessageUtil.component(ConfigUtil.langConfig.partnerOnlineBigTitle),
+                MessageUtil.component(ConfigUtil.langConfig.partnerOnlineSmallTitle)
+        ));
         partner.playSound(partner.getLocation(), Sound.ENTITY_PLAYER_LEVELUP,1,1);
     }
 
@@ -64,15 +64,15 @@ public class JoinQuitListener implements Listener {
         }
         marry.save();
         Player partner = Bukkit.getPlayer(marry.getOtherName(player.getName()));
+        
         if (partner == null || !partner.isOnline()) {
-            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.partnerOfflineMessage));
             return;
         }
 
-        partner.sendTitle(
-                MessageUtil.format(ConfigUtil.langConfig.partnerOfflineBigTitle),
-                MessageUtil.format(ConfigUtil.langConfig.partnerOfflineSmallTitle)
-        );
+        partner.showTitle(MessageUtil.title(
+                MessageUtil.component(ConfigUtil.langConfig.partnerOfflineBigTitle),
+                MessageUtil.component(ConfigUtil.langConfig.partnerOfflineSmallTitle)
+        ));
         partner.playSound(partner.getLocation(), Sound.ENTITY_PLAYER_LEVELUP,1,1);
     }
 }

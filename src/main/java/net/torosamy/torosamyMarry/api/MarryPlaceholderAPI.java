@@ -5,27 +5,31 @@ import net.torosamy.torosamyMarry.TorosamyMarry;
 import net.torosamy.torosamyMarry.utils.ConfigUtil;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 public class MarryPlaceholderAPI extends PlaceholderExpansion {
     @Override
-    public @NotNull String getIdentifier() {
+    public @NonNull String getIdentifier() {
         return "marry";
     }
 
     @Override
-    public @NotNull String getAuthor() {
+    public @NonNull String getAuthor() {
         return "Torosamy";
     }
 
     @Override
-    public @NotNull String getVersion() {
+    public @NonNull String getVersion() {
         return TorosamyMarry.instance.getDescription().getVersion();
     }
     
     @Override
-    public @Nullable String onRequest(OfflinePlayer player, @NotNull String params) {
+    public @Nullable String onRequest(OfflinePlayer player, @NonNull String params) {
+        if (player == null) {
+            return null;
+        }
+        
         if ("status".equals(params)) {
             return MarryAPI.isMarried(player.getName()) ?
                     ConfigUtil.langConfig.placeholderApiMarried :
@@ -35,7 +39,7 @@ public class MarryPlaceholderAPI extends PlaceholderExpansion {
     }
     
     @Override
-    public @Nullable String onPlaceholderRequest(Player player, @NotNull String params) {
+    public @Nullable String onPlaceholderRequest(Player player, @NonNull String params) {
         return onRequest(player, params);
     }
 }

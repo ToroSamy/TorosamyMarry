@@ -1,31 +1,25 @@
 package net.torosamy.torosamyMarry.api;
 
 import net.torosamy.torosamyCore.api.TorosamyCoreAPI;
-import net.torosamy.torosamyCore.config.ConfigFile;
+import net.torosamy.torosamyCore.request.RequestManager;
 import net.torosamy.torosamyMarry.TorosamyMarry;
-import net.torosamy.torosamyMarry.marry.DivorceRecord;
 import net.torosamy.torosamyMarry.marry.Marry;
 import net.torosamy.torosamyMarry.marry.MarryRequest;
-import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.configuration.file.YamlConfiguration;
 
-import java.io.File;
-import java.io.IOException;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
 
 public class MarryAPI {
-    //uuid request
-    private static Map<String, MarryRequest> requests = new HashMap();
-
-    private static List<DivorceRecord> records = new ArrayList<>();
-    
-    private static List<Marry> marries = new ArrayList<>();
+    private static final Map<String, Marry> marries = new HashMap<>();
 
     public static boolean isMarried(String playerName) {
-        for (Marry marry : marries) {
+        for (Marry marry : marries.values()) {
+            if (marry.isDivorced()) {
+                continue;
+            }
+
             if (marry.getManName().equals(playerName)) {
                 return true;
             }
@@ -37,79 +31,54 @@ public class MarryAPI {
         return false;
     }
 
-    public static int getDivorceTimes(String playerName) {
-        int sum = 0;
-        for (DivorceRecord record : records) {
-            if (record.getManName().equals(playerName) ||
-                record.getWomanName().equals(playerName)) {
-                sum ++;
+
+
+    public static void save() {
+        for (Marry marry : marries.values()) {
+            try {
+                marry.save();
+            } catch (RuntimeException exception) {
+                TorosamyMarry.instance.getLogger().log(Level.WARNING, "Save marry file error: " + marry.getUuid(), exception);
             }
         }
-        return sum;
     }
-    
-    public static void save() {
-        for (Marry marry : marries) {
-            marry.save();
-        }
-        YamlConfiguration config = new YamlConfiguration();
-        for (DivorceRecord record : records) {
-            record.save(config);
-        }
-        File file = new File(TorosamyMarry.instance.getDataFolder(), "records.yml");
-        try {
-            config.save(file);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-    
+
     public static void add(Marry marry) {
-        marries.add(marry);
+        marries.put(marry.getUuid(), marry);
     }
     
     public static void load() {
-        records.clear();
         marries.clear();
-        requests.values().forEach(it->it.getAutoCancelTask().cancel());
-        requests.clear();
+        RequestManager.getInstance().clearRequest(MarryRequest.class);
 
-        for (ConfigurationSection section : TorosamyCoreAPI.getConfigs(TorosamyMarry.instance, List.of("marry")).values()) {
-            Marry marry = Marry.load(section);
-            if (marry == null) {
-                continue;
+        TorosamyCoreAPI.getConfigs(TorosamyMarry.instance, List.of("marry")).forEach((uuid, section) -> {
+            String manName = section.getString("man-name", null);
+            if (manName == null) {
+                return;
             }
-            marries.add(marry);
-        }
-        
-        YamlConfiguration config = new ConfigFile(TorosamyMarry.instance, "records.yml").getConfig();
 
-        for (String key : config.getKeys(false)) {
-            DivorceRecord record = DivorceRecord.load(config.getConfigurationSection(key));
-            if (record == null) {
-                continue;
+            String womanName = section.getString("woman-name", null);
+            if (womanName == null) {
+                return;
             }
-            records.add(record);
-        }
-        
+
+            if (section.getBoolean("divorced", false)) {
+                return;
+            }
+
+            Marry marry = new Marry(section, uuid, manName, womanName);
+
+            marries.put(marry.getUuid(), marry);
+        });
     }
     
-    public static boolean divorce(Marry marry) {
-        if (marry == null) {
-            return false;
-        }
 
-        if (!marries.remove(marry)) {
-            return false;
-        }
-
-        records.add(new DivorceRecord(marry.getStartTime(), marry.getWomanName(), marry.getManName()));
-
-        return marry.delete();
-    }
-    
     public static Marry getMarry(String playerName) {
-        for (Marry marry : marries) {
+        for (Marry marry : marries.values()) {
+            if (marry.isDivorced()) {
+                continue;
+            }
+
             if (marry.getWomanName().equals(playerName)) {
                 return marry;
             }
@@ -121,44 +90,4 @@ public class MarryAPI {
         return null;
     }
 
-    public static boolean isRepeat(String senderName, String receiverName) {
-        for (MarryRequest request : requests.values()) {
-            if (request.getSenderName().equals(senderName) && request.getReceiverName().equals(receiverName)) {
-                return true;
-            }
-
-            if (request.getReceiverName().equals(senderName) && request.getSenderName().equals(receiverName)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public static boolean removeRequest(String uuid) {
-        MarryRequest request = requests.get(uuid);
-        if (request == null) {
-            return false;
-        }
-
-        request.getAutoCancelTask().cancel();
-        requests.remove(uuid);
-        return true;
-    }
-
-    public static void putRequest(MarryRequest request) {
-        requests.put(request.getUuid(), request);
-    }
-
-    public static MarryRequest getRequest(String senderName, String receiverName) {
-        for (MarryRequest request : requests.values()) {
-            if (request.getSenderName().equals(senderName) && request.getReceiverName().equals(receiverName)) {
-                return request;
-            }
-
-            if (request.getReceiverName().equals(senderName) && request.getSenderName().equals(receiverName)) {
-                return request;
-            }
-        }
-        return null;
-    }
 }

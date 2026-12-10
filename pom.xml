@@ -6,12 +6,17 @@
 
     <parent>
         <groupId>net.torosamy</groupId>
-        <artifactId>torosamy-minecraft-plugin</artifactId>
+        <artifactId>torosamy-maven-parent</artifactId>
         <version>1.0-SNAPSHOT</version>
+        <relativePath>../torosamy-maven-parent/pom.xml</relativePath>
     </parent>
     
     <artifactId>TorosamyMarry</artifactId>
-    <version>${TorosamyMarry.version}</version>
+    <version>${revision}</version>
+
+    <properties>
+        <revision>${TorosamyMarry.version}</revision>
+    </properties>
     
     
     <dependencies>
@@ -34,7 +39,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
-                <version>3.6.0</version>
+                <version>${maven-shade-plugin.version}</version>
                 <executions>
                     <execution>
                         <phase>package</phase>
