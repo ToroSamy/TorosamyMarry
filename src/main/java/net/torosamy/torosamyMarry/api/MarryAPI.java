@@ -38,7 +38,7 @@ public class MarryAPI {
             try {
                 marry.save();
             } catch (RuntimeException exception) {
-                TorosamyMarry.instance.getLogger().log(Level.WARNING, "Save marry file error: " + marry.getUuid(), exception);
+                TorosamyMarry.getInstance().getLogger().log(Level.WARNING, "Save marry file error: " + marry.getUuid(), exception);
             }
         }
     }
@@ -49,9 +49,7 @@ public class MarryAPI {
     
     public static void load() {
         marries.clear();
-        RequestManager.getInstance().clearRequest(MarryRequest.class);
-
-        TorosamyCoreAPI.getConfigs(TorosamyMarry.instance, List.of("marry")).forEach((uuid, section) -> {
+        TorosamyCoreAPI.getConfigs(TorosamyMarry.getInstance(), List.of("marry")).forEach((uuid, section) -> {
             String manName = section.getString("man-name", null);
             if (manName == null) {
                 return;

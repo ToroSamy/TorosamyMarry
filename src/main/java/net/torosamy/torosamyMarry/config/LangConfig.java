@@ -47,23 +47,29 @@ public class LangConfig implements IConfigManage {
     public String placeholderApiUnmarried;
     public List<String> help;
 
-    public String marryNotFound;
-    public String marryRepeat;
-    public String marrySenderMessage;
-    public String marrySenderCancelMessage;
-    public String marrySenderCancelHover;
-    public String marrySenderCancelCommand;
-    public String marryReceiverMessage;
-    public String marryReceiverAcceptMessage;
-    public String marryReceiverAcceptHover;
-    public String marryReceiverAcceptCommand;
-    public String marryReceiverDenyMessage;
-    public String marryReceiverDenyHover;
-    public String marryReceiverDenyCommand;
-    public String marrySenderCancel;
-    public String marryReceiverCancel;
-    public String marrySenderExpired;
-    public String marryReceiverExpired;
+    public String marryRequestNotFound;
+
+    public String marryReceiverAccept;
+    public String marrySenderAccept;
+
     public String marryReceiverDeny;
     public String marrySenderDeny;
+
+    public String marrySenderExpired;
+    public String marryReceiverExpired;
+
+    public String marrySenderCancel;
+    public String marryReceiverCancel;
+
+    public String marrySenderRequestMessage;
+    public String marrySenderRequestCancelMessage;
+    public String marrySenderRequestCancelHover;
+    public String marrySenderRequestCancelCommand;
+    public String marryReceiverRequestMessage;
+    public String marryReceiverRequestAcceptMessage;
+    public String marryReceiverRequestAcceptHover;
+    public String marryReceiverRequestAcceptCommand;
+    public String marryReceiverRequestDenyMessage;
+    public String marryReceiverRequestDenyHover;
+    public String marryReceiverRequestDenyCommand;
 }

@@ -1,6 +1,7 @@
 package net.torosamy.torosamyMarry.commands;
 
 import net.torosamy.torosamyCore.request.RequestManager;
+import net.torosamy.torosamyCore.script.type.Message;
 import net.torosamy.torosamyCore.utils.MessageUtil;
 import net.torosamy.torosamyMarry.api.MarryAPI;
 import net.torosamy.torosamyMarry.marry.MarryRequest;
@@ -25,17 +26,6 @@ public class RequestCommands {
 
 
     private void invite(Player sender, Player receiver, boolean groom) {
-        if (sender.getName().equals(receiver.getName())) {
-            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.invalidOperation));
-            return;
-        }
-
-
-        if (!receiver.isOnline()) {
-            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound));
-            return;
-        }
-
         if (MarryAPI.isMarried(sender.getName())) {
             sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.selfHasMarried));
             return;
@@ -46,80 +36,55 @@ public class RequestCommands {
             return;
         }
 
-        RequestManager.getInstance().sendRequest(new MarryRequest(sender, receiver, groom), MarryRequest.class);
+        RequestManager.sendRequest(new MarryRequest(sender, receiver, groom));
     }
 
     @Command(value = "marry cancel <player>")
     @Permission("torosamymarry.use")
     public void cancel(Player sender, @Argument("player")Player receiver) {
-        RequestManager instance = RequestManager.getInstance();
-
-        MarryRequest request = instance.getRequestByReceiverName(receiver.getName(), MarryRequest.class);
-
-        if (request == null) {
-            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.marryNotFound));
+        if (RequestManager.cancelRequest(receiver.getName(), receiver.getName(), MarryRequest.class)) {
             return;
         }
 
-        if (!request.isSender(sender.getName())) {
-            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.marryNotFound));
-            return;
-        }
-
-        instance.cancelRequest(request);
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.marryRequestNotFound));
     }
 
     @Command(value = "marry accept <player>")
     @Permission("torosamymarry.use")
     public void accept(Player receiver, @Argument("player")Player sender) {
-        RequestManager instance = RequestManager.getInstance();
-
-        MarryRequest request = instance.getRequestBySenderName(sender.getName(), MarryRequest.class);
-
-        if (request == null) {
-            receiver.sendMessage(MessageUtil.component(ConfigUtil.langConfig.marryNotFound));
+        if (MarryAPI.isMarried(sender.getName())) {
+            receiver.sendMessage(MessageUtil.component(ConfigUtil.langConfig.targetHasMarried));
             return;
         }
-
-
-        if (!request.getReceiver().getName().equals(receiver.getName())) {
-            receiver.sendMessage(MessageUtil.component(ConfigUtil.langConfig.invalidOperation));
-            return;
-        }
-
 
         if (MarryAPI.isMarried(receiver.getName())) {
             receiver.sendMessage(MessageUtil.component(ConfigUtil.langConfig.selfHasMarried));
             return;
         }
 
-        if (MarryAPI.isMarried(sender.getName())) {
-            receiver.sendMessage(MessageUtil.component(ConfigUtil.langConfig.targetHasMarried));
+        if (RequestManager.acceptRequest(receiver.getName(), sender.getName(), MarryRequest.class)) {
             return;
         }
-
-
-
-        instance.acceptRequest(request);
+        receiver.sendMessage(MessageUtil.component(ConfigUtil.langConfig.marryRequestNotFound));
     }
 
     @Command(value = "marry deny <player>")
     @Permission("torosamymarry.use")
     public void deny(Player receiver, @Argument("player")Player sender) {
-        RequestManager instance = RequestManager.getInstance();
-
-        MarryRequest request = instance.getRequestBySenderName(sender.getName(), MarryRequest.class);
-
-        if (request == null) {
-            receiver.sendMessage(MessageUtil.component(ConfigUtil.langConfig.marryNotFound));
+        if (MarryAPI.isMarried(sender.getName())) {
+            receiver.sendMessage(MessageUtil.component(ConfigUtil.langConfig.targetHasMarried));
             return;
         }
 
-        if (!request.getReceiver().getName().equals(receiver.getName())) {
-            receiver.sendMessage(MessageUtil.component(ConfigUtil.langConfig.invalidOperation));
+        if (MarryAPI.isMarried(receiver.getName())) {
+            receiver.sendMessage(MessageUtil.component(ConfigUtil.langConfig.selfHasMarried));
             return;
         }
 
-        instance.denyRequest(request);
+        if (RequestManager.denyRequest(receiver.getName(), sender.getName(), MarryRequest.class)) {
+            return;
+        }
+
+        receiver.sendMessage(MessageUtil.component(ConfigUtil.langConfig.marryRequestNotFound));
     }
 }

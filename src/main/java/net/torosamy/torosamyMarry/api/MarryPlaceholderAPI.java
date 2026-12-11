@@ -21,7 +21,7 @@ public class MarryPlaceholderAPI extends PlaceholderExpansion {
 
     @Override
     public @NonNull String getVersion() {
-        return TorosamyMarry.instance.getDescription().getVersion();
+        return TorosamyMarry.getInstance().getDescription().getVersion();
     }
     
     @Override

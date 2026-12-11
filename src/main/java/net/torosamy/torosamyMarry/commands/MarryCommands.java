@@ -11,8 +11,6 @@ import org.incendo.cloud.annotations.Command;
 import org.incendo.cloud.annotations.CommandDescription;
 import org.incendo.cloud.annotations.Permission;
 
-import java.time.Duration;
-
 public class MarryCommands {
     @Command(value = "marry sethome")
     @Permission("torosamymarry.sethome")
@@ -91,10 +89,7 @@ public class MarryCommands {
             return;
         }
 
-        int cooldown = !player.hasPermission(ConfigUtil.mainConfig.teleportWaitTimeBypassPermission) ?
-                ConfigUtil.mainConfig.teleportWaitTime : 0;
-
-        TeleportTask.startTask(cooldown, player, other.getLocation());
+        TeleportTask.startTask(ConfigUtil.mainConfig.teleportWaitTime, player, ConfigUtil.mainConfig.teleportWaitTimeBypassPermission, other.getLocation());
     }
 
     @Command(value = "marry home")
@@ -131,10 +126,8 @@ public class MarryCommands {
             return;
         }
 
-        int cooldown = !player.hasPermission(ConfigUtil.mainConfig.teleportWaitTimeBypassPermission) ?
-                ConfigUtil.mainConfig.teleportWaitTime : 0;
 
-        TeleportTask.startTask(cooldown, player, home);
+        TeleportTask.startTask(ConfigUtil.mainConfig.teleportWaitTime, player, ConfigUtil.mainConfig.teleportWaitTimeBypassPermission, home);
     }
 
     @Command(value = "marry time")
@@ -152,10 +145,10 @@ public class MarryCommands {
             return;
         }
 
-        String startTime = MessageUtil.formatTimestamp(marry.getStartTime());
+        String startTime = MessageUtil.pareTimestamp(marry.getStartTime());
 
-        player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.lookupStartTime.replaceAll("%time%", startTime)));
-        player.sendMessage(formatDuration(System.currentTimeMillis() - marry.getStartTime()));
+        player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.lookupStartTime.replace("%time%", startTime)));
+        player.sendMessage(MessageUtil.pareTimestamp(ConfigUtil.langConfig.durationFormat,System.currentTimeMillis() - marry.getStartTime()));
     }
 
     @Command(value = "kiss")
@@ -292,21 +285,5 @@ public class MarryCommands {
         if (other != null && other.isOnline()) {
             other.sendMessage(MessageUtil.component(ConfigUtil.langConfig.divorceReceiver));
         }
-    }
-
-    public String formatDuration(long diffMs) {
-        Duration duration = Duration.ofMillis(diffMs);
-
-        String days = String.valueOf(duration.toDays());
-        String hours = String.valueOf(duration.toHours() % 24);
-        String minutes = String.valueOf(duration.toMinutes() % 60);
-        String seconds = String.valueOf(duration.getSeconds() % 60);
-
-        return MessageUtil.format(ConfigUtil.langConfig.durationFormat
-                .replaceAll("%s%", seconds)
-                .replaceAll("%d%", days)
-                .replaceAll("%h%", hours)
-                .replaceAll("%m%", minutes)
-        );
     }
 }

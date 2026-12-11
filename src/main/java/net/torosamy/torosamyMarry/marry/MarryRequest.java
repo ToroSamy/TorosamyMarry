@@ -1,10 +1,7 @@
 package net.torosamy.torosamyMarry.marry;
 
+
 import net.kyori.adventure.text.Component;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.HoverEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import net.md_5.bungee.api.chat.hover.content.Text;
 import net.torosamy.torosamyCore.request.BaseRequest;
 import net.torosamy.torosamyCore.request.RequestManager;
 import net.torosamy.torosamyCore.utils.MessageUtil;
@@ -30,32 +27,42 @@ public class MarryRequest extends BaseRequest {
     }
 
     @Override
-    public void onTryToSendSame() {
-        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.marryRepeat));
-    }
-
-    @Override
     public void onSend() {
         String time = String.valueOf(this.timeoutSeconds);
 
-        sender.sendMessage(MessageUtil.component(receiver, ConfigUtil.langConfig.marrySenderMessage.replaceAll("%expired%", time)));
-        sender.sendMessage(getComponent(
-                MessageUtil.format(receiver, ConfigUtil.langConfig.marrySenderCancelMessage),
-                MessageUtil.format(receiver, ConfigUtil.langConfig.marrySenderCancelHover),
-                MessageUtil.format(receiver, ConfigUtil.langConfig.marrySenderCancelCommand)
+        sender.sendMessage(MessageUtil.component(receiver, ConfigUtil.langConfig.marrySenderRequestMessage.replace("%expired%", time)));
+        sender.sendMessage(MessageUtil.component(receiver,
+                ConfigUtil.langConfig.marrySenderRequestCancelMessage,
+                ConfigUtil.langConfig.marrySenderRequestCancelHover,
+                ConfigUtil.langConfig.marrySenderRequestCancelCommand
         ));
 
-        receiver.sendMessage(MessageUtil.component(sender, ConfigUtil.langConfig.marryReceiverMessage.replaceAll("%expired%", time)));
-        receiver.sendMessage(getComponent(
-                MessageUtil.format(sender, ConfigUtil.langConfig.marryReceiverAcceptMessage),
-                MessageUtil.format(sender, ConfigUtil.langConfig.marryReceiverAcceptHover),
-                MessageUtil.format(sender, ConfigUtil.langConfig.marryReceiverAcceptCommand)
+        receiver.sendMessage(MessageUtil.component(sender, ConfigUtil.langConfig.marryReceiverRequestMessage.replace("%expired%", time)));
+        receiver.sendMessage(MessageUtil.component(sender,
+                ConfigUtil.langConfig.marryReceiverRequestAcceptMessage,
+                ConfigUtil.langConfig.marryReceiverRequestAcceptHover,
+                ConfigUtil.langConfig.marryReceiverRequestAcceptCommand
         ));
-        receiver.sendMessage(getComponent(
-                MessageUtil.format(sender, ConfigUtil.langConfig.marryReceiverDenyMessage),
-                MessageUtil.format(sender, ConfigUtil.langConfig.marryReceiverDenyHover),
-                MessageUtil.format(sender, ConfigUtil.langConfig.marryReceiverDenyCommand)
+        receiver.sendMessage(MessageUtil.component(sender,
+                ConfigUtil.langConfig.marryReceiverRequestDenyMessage,
+                ConfigUtil.langConfig.marryReceiverRequestDenyHover,
+                ConfigUtil.langConfig.marryReceiverRequestDenyCommand
         ));
+    }
+
+    @Override
+    public void onReverseRequestRefused() {
+        return;
+    }
+
+    @Override
+    public void onDuplicateRequestRefused() {
+        return;
+    }
+
+    @Override
+    public void onSendSelf() {
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.invalidOperation));
     }
 
     @Override
@@ -84,13 +91,13 @@ public class MarryRequest extends BaseRequest {
 
 
         Component bigTitle = MessageUtil.component(ConfigUtil.langConfig.requestAcceptBigTitle
-                .replaceAll("%woman_name%", womanName)
-                .replaceAll("%man_name%", manName)
+                .replace("%woman_name%", womanName)
+                .replace("%man_name%", manName)
         );
 
         Component smallTitle = MessageUtil.component(ConfigUtil.langConfig.requestAcceptSmallTitle
-                .replaceAll("%woman_name%", womanName)
-                .replaceAll("%man_name%", manName)
+                .replace("%woman_name%", womanName)
+                .replace("%man_name%", manName)
         );
 
         for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
@@ -98,7 +105,8 @@ public class MarryRequest extends BaseRequest {
             onlinePlayer.showTitle(MessageUtil.title(bigTitle, smallTitle));
         }
 
-        RequestManager.getInstance().clearByName(manName, MarryRequest.class);
+        RequestManager.clearByName(manName, MarryRequest.class);
+        RequestManager.clearByName(womanName, MarryRequest.class);
     }
 
     @Override
@@ -115,41 +123,23 @@ public class MarryRequest extends BaseRequest {
     @Override
     public void onManualCancel() {
         if (sender.isOnline()) {
-            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.marrySenderCancel.replace("%player_name%", receiver.getName())));
+            sender.sendMessage(MessageUtil.component(receiver, ConfigUtil.langConfig.marrySenderCancel));
         }
 
         if (receiver.isOnline()) {
-            receiver.sendMessage(MessageUtil.component(ConfigUtil.langConfig.marryReceiverCancel.replace("%player_name%", sender.getName())));
+            receiver.sendMessage(MessageUtil.component(sender, ConfigUtil.langConfig.marryReceiverCancel));
         }
     }
 
     @Override
     public void onDeny() {
-        sender.sendMessage(MessageUtil.component(receiver, ConfigUtil.langConfig.marrySenderDeny));
-        receiver.sendMessage(MessageUtil.component(sender,ConfigUtil.langConfig.marryReceiverDeny));
+        if (sender.isOnline()) {
+            sender.sendMessage(MessageUtil.component(receiver, ConfigUtil.langConfig.marrySenderDeny));
+        }
+
+        if (receiver.isOnline()) {
+            receiver.sendMessage(MessageUtil.component(sender,ConfigUtil.langConfig.marryReceiverDeny));
+        }
     }
 
-    @Override
-    public void onSendFailedByRepeat() {
-        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.marryRepeat));
-    }
-
-    @Override
-    public void onSendFailedByReceiverSent() {
-        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.marryRepeat));
-    }
-
-    private TextComponent getComponent(String message, String hoverMessage, String command) {
-        TextComponent textComponent = new TextComponent(message);
-
-        textComponent.setHoverEvent(
-                new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(hoverMessage))
-        );
-
-        textComponent.setClickEvent(
-                new ClickEvent(ClickEvent.Action.RUN_COMMAND, command)
-        );
-
-        return textComponent;
-    }
 }

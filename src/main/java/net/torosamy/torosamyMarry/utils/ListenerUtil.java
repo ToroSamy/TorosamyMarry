@@ -7,6 +7,6 @@ import net.torosamy.torosamyMarry.listener.JoinQuitListener;
 
 public class ListenerUtil {
     public static void registerListener() {
-        TorosamyMarry.instance.getServer().getPluginManager().registerEvents(new JoinQuitListener(), TorosamyMarry.instance);
+        TorosamyMarry.getInstance().getServer().getPluginManager().registerEvents(new JoinQuitListener(), TorosamyMarry.getInstance());
     }
 }

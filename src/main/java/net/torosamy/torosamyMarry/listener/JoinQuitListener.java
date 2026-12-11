@@ -27,11 +27,16 @@ public class JoinQuitListener implements Listener {
             return;
         }
 
-        Player partner = Bukkit.getPlayer(marry.getOtherName(player.getName()));
+        String partnerName = marry.getOtherName(player.getName());
+        if (partnerName == null) {
+            return;
+        }
+
+        Player partner = Bukkit.getPlayer(partnerName);
         if (partner == null || !partner.isOnline()) {
             long logoutTime = marry.isMan(player.getName()) ? marry.getWomanLogoutTime() : marry.getManLogoutTime();
             
-            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.partnerOfflineMessage.replaceAll("%time%", MessageUtil.formatTimestamp(logoutTime))));
+            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.partnerOfflineMessage.replace("%time%", MessageUtil.pareTimestamp(logoutTime))));
             return;
         }
         

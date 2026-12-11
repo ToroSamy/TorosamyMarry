@@ -71,7 +71,7 @@ public class Marry {
     }
 
     public void save() {
-        ConfigFile configFile = new ConfigFile(TorosamyMarry.instance, uuid + ".yml", List.of("marry"));
+        ConfigFile configFile = new ConfigFile(TorosamyMarry.getInstance(), uuid + ".yml", List.of("marry"));
 
         
         YamlConfiguration config = configFile.getConfig();
@@ -110,7 +110,7 @@ public class Marry {
         return startTime;
     }
 
-    public Location getHome() {
+    public @Nullable Location getHome() {
         return home;
     }
     
@@ -118,7 +118,7 @@ public class Marry {
         return uuid;
     }
     
-    public void setHome(Location home) {
+    public void setHome(@Nullable Location home) {
         this.home = home;
     }
 

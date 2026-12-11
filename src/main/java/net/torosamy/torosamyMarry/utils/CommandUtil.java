@@ -7,7 +7,7 @@ import net.torosamy.torosamyMarry.commands.MarryCommands;
 import net.torosamy.torosamyMarry.commands.RequestCommands;
 
 public class CommandUtil {
-    private static final CommandManager commandManager = new CommandManager(TorosamyMarry.instance);
+    private static final CommandManager commandManager = new CommandManager(TorosamyMarry.getInstance());
     
     public static final AdminCommands ADMIN_COMMANDS = new AdminCommands();
     public static final RequestCommands REQUEST_COMMANDS = new RequestCommands();

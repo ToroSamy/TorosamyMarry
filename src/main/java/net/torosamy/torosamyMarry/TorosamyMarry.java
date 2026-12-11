@@ -12,7 +12,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class TorosamyMarry extends JavaPlugin {
-    public static TorosamyMarry instance;
+    private static TorosamyMarry instance;
     
     public static final MarryPlaceholderAPI MARRY_PLACEHOLDER_API = new MarryPlaceholderAPI();
     
@@ -32,11 +32,15 @@ public final class TorosamyMarry extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        RequestManager.getInstance().clearRequest(MarryRequest.class);
+        RequestManager.clear(MarryRequest.class);
         ConfigUtil.saveConfig();
         MarryAPI.save();
         MARRY_PLACEHOLDER_API.unregister();
         Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&c插件 &eTorosamyMarry &c成功关闭喵~"));
         Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&c作者 &eTorosamy|yweiyang"));
+    }
+
+    public static TorosamyMarry getInstance() {
+        return instance;
     }
 }
