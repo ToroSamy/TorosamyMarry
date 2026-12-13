@@ -85,7 +85,7 @@ public class MarryCommands {
 
         Player other = Bukkit.getPlayer(otherName);
         if (other == null || !other.isOnline()) {
-            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound));
+            player.sendMessage(MessageUtil.component(MessageUtil.playerNotFound()));
             return;
         }
 
@@ -168,13 +168,13 @@ public class MarryCommands {
 
         String otherName = marry.getOtherName(player.getName());
         if (otherName == null) {
-            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound));
+            player.sendMessage(MessageUtil.component(MessageUtil.playerNotFound()));
             return;
         }
 
         Player partner = Bukkit.getPlayer(otherName);
         if (partner == null || !partner.isOnline()) {
-            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound));
+            player.sendMessage(MessageUtil.component(MessageUtil.playerNotFound()));
             return;
         }
 
@@ -220,13 +220,13 @@ public class MarryCommands {
 
         String otherName = marry.getOtherName(player.getName());
         if (otherName == null) {
-            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound));
+            player.sendMessage(MessageUtil.component(MessageUtil.playerNotFound()));
             return;
         }
 
         Player partner = Bukkit.getPlayer(otherName);
         if (partner == null || !partner.isOnline()) {
-            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound));
+            player.sendMessage(MessageUtil.component(MessageUtil.playerNotFound()));
             return;
         }
 

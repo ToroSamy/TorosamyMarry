@@ -5,4 +5,5 @@ author: '${plugin.yml.author}'
 website: '${plugin.yml.website}'
 api-version: '${plugin.yml.api}'
 depend:
+  - PlaceholderAPI
   - TorosamyCore

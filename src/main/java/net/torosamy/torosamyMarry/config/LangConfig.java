@@ -6,12 +6,9 @@ import java.util.List;
 
 public class LangConfig implements IConfigManage {
     public String reloadMessage;
-    public String playerNotFound;
-    public String invalidOperation;
 
     public String selfHasMarried;
     public String targetHasMarried;
-
 
     public String requestAcceptBigTitle;
     public String requestAcceptSmallTitle;
@@ -23,10 +20,8 @@ public class LangConfig implements IConfigManage {
     public String setHomeSelf;
     public String setHomeOther;
 
-
     public String notSetAnyHome;
     public String notNearby;
-
 
     public String partnerOfflineMessage;
     public String partnerOnlineMessage;

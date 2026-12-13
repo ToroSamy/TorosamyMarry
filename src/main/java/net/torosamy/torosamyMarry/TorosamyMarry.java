@@ -36,6 +36,7 @@ public final class TorosamyMarry extends JavaPlugin {
         ConfigUtil.saveConfig();
         MarryAPI.save();
         MARRY_PLACEHOLDER_API.unregister();
+        instance = null;
         Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&c插件 &eTorosamyMarry &c成功关闭喵~"));
         Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&c作者 &eTorosamy|yweiyang"));
     }

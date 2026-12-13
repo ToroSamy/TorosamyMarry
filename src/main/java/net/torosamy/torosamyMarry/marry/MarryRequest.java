@@ -62,7 +62,7 @@ public class MarryRequest extends BaseRequest {
 
     @Override
     public void onSendSelf() {
-        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.invalidOperation));
+        sender.sendMessage(MessageUtil.component(MessageUtil.invalidTarget()));
     }
 
     @Override
@@ -104,6 +104,9 @@ public class MarryRequest extends BaseRequest {
             onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.ENTITY_PLAYER_LEVELUP,1,1);
             onlinePlayer.showTitle(MessageUtil.title(bigTitle, smallTitle));
         }
+
+        sender.sendMessage(MessageUtil.component(receiver, ConfigUtil.langConfig.marrySenderAccept));
+        receiver.sendMessage(MessageUtil.component(sender, ConfigUtil.langConfig.marrySenderAccept));
 
         RequestManager.clearByName(manName, MarryRequest.class);
         RequestManager.clearByName(womanName, MarryRequest.class);

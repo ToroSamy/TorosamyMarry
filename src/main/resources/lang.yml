@@ -1,11 +1,7 @@
 reload-message: "&b[服务器娘]&a插件 &eTorosamyMarry &a重载成功喵~"
-player-not-found: "&b[服务器娘]&c抱歉 未查询到对应的玩家"
-invalid-operation: "&b[服务器娘]&c当前进行的操作因不符合规范而被取消"
-
 
 self-has-married: "&b[服务器娘]&c请不要脚踏多条船哦"
 target-has-married: "&b[服务器娘]&c对方已经有自己的归属了"
-
 
 request-accept-big-title: "&a恭喜新婚"
 request-accept-small-title: "&a男方 &e%man_name%&a 和女方 &e%woman_name%"
@@ -16,7 +12,6 @@ divorce-receiver: "&b[服务器娘]&a对方选择了离婚, 离婚已经被记�
 
 set-home-self: "&b[服务器娘]&a成功设置当前脚下位置为与伴侣共同的家"
 set-home-other: "&b[服务器娘]&a伴侣为共同的家重新设置了位置"
-
 
 not-set-any-home: "&b[服务器娘]&c尚未设置过共同的家"
 not-nearby: "&b[服务器娘]&c伴侣不在附近"
@@ -38,7 +33,7 @@ hug-big-title: "&a伴侣拥抱了您"
 hug-small-title: "&a磕糖"
 
 duration-format: "&b[服务器娘]&a已经有 &e%d%&a 天 &e%h%&a 小时 &e%m%&a 分钟 &e%s%&a 秒"
-  
+
 lookup-start-time: "&b[服务器娘]&a结婚纪念日: &e%time%"
 
 placeholder-api-married: "已婚"
